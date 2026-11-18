@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "lazi": {
-      "url": "https://lazi.works/api/mcp"
+      "serverUrl": "https://lazi.works/api/mcp"
     },
     "cloudinary": {
       "command": "node",
