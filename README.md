@@ -6,7 +6,20 @@ brauchst du nicht: Der Agent erklärt dir jeden Schritt.
 
 ## Start in drei Schritten
 
-1. **Ordner an einen festen Platz legen**, z. B. in „Dokumente“ (nicht im Download-Ordner lassen).
+1. **Den Ordner holen.** Zwei Wege, such dir einen aus:
+
+   | Weg | So geht's | Gut, wenn … |
+   |---|---|---|
+   | **Mit GitHub** (empfohlen) | Oben auf **Use this template** → **Create a new repository**. Als *Owner* dein eigenes Konto wählen, einen Namen für dein Projekt vergeben und **Private** anklicken. Danach dein neues Repo auf den Rechner holen: in [GitHub Desktop](https://desktop.github.com) mit **Code → Open with GitHub Desktop** oder im Terminal mit `gh repo clone <dein-konto>/<projektname>`. | du Zwischenstände sichern, auf mehreren Rechnern arbeiten oder deinen Verlauf zeigen willst |
+   | **Ohne GitHub** | Oben auf **Code → Download ZIP**, die ZIP-Datei entpacken. | du nur schnell loslegen willst |
+
+   Leg den Ordner an einen festen Platz, z. B. in „Dokumente“ (nicht im Download-Ordner lassen).
+
+   > 💡 **Template** – eine Vorlage auf GitHub. „Use this template“ macht dir eine eigene, unabhängige Kopie mit
+   > frischem Verlauf. Was du darin änderst, landet nie in der Vorlage.
+
+   **Wichtig:** Dein Repo muss **Private** sein. Nach `/init-project` stehen in `AGENTS.md` dein Name, deine
+   E-Mail-Adresse und dein Projekt.
 2. **Den Ordner in deinem Agenten öffnen.** Terminal öffnen, in den Ordner wechseln und einen der Agenten starten:
 
    | Agent | Befehl | Hinweis |
@@ -47,6 +60,8 @@ wie du es installierst.
 
 ## Für Lehrende: den Ordner anpassen
 
+- Dieses Repo ist eine GitHub-Vorlage. Kopien, die Studierende mit „Use this template“ anlegen, bekommen spätere
+  Änderungen an der Vorlage **nicht** automatisch. Neues also vor Kursbeginn hier einpflegen.
 - Platzhalter in `AGENTS.md` haben die Form `{{NAME}}`. Neue Platzhalter brauchen eine passende Frage im Skill
   `init-project` (Schritt 3), sonst bleiben sie offen. `node tools/check.mjs` listet alle offenen auf.
 - Skills nur in `.agents/skills/` ändern und danach `node tools/sync-skills.mjs` ausführen.
