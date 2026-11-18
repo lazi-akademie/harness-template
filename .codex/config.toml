@@ -1,0 +1,10 @@
+# Codex liest diese Datei, sobald der Ordner als vertrauenswürdig markiert ist.
+# Anmeldung bei lazi.works einmalig mit:  codex mcp login lazi
+
+[mcp_servers.lazi]
+url = "https://lazi.works/api/mcp"
+
+[mcp_servers.cloudinary]
+command = "node"
+args = ["tools/mcp/mit-env.mjs", "cloudinary"]
+startup_timeout_sec = 60

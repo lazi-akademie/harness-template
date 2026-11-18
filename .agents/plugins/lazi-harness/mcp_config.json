@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lazi": {
+      "url": "https://lazi.works/api/mcp"
+    },
+    "cloudinary": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/../../../tools/mcp/mit-env.mjs", "cloudinary"]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Zugangsdaten: bleiben auf diesem Rechner
+.env.local
+.env*.local
+
+# Zwischenablagen der Werkzeuge (Upload-Tickets u. Ä.)
+.tmp/
+
+# Von Claude Code erzeugt
+mods/*/.claude-plugin/types/
+
+# Große Dateien aus der Arbeit (der Ordner selbst bleibt im Repo)
+arbeiten/downloads/*
+!arbeiten/downloads/.gitkeep
+
+node_modules/
+
+.DS_Store
+Thumbs.db
+
+# Legt opencode beim Start selbst an
+.opencode/node_modules/
+.opencode/package.json
+.opencode/package-lock.json

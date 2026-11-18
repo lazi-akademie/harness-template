@@ -1,0 +1,11 @@
+{
+  "name": "lazi-harness",
+  "owner": { "name": "LAZI Akademie" },
+  "plugins": [
+    {
+      "name": "lazi-cockpit",
+      "source": "./mods/lazi-cockpit",
+      "description": "Budget, Freigabestatus und Links von lazi.works neben dem Chat."
+    }
+  ]
+}

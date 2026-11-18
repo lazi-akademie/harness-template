@@ -1,0 +1,6 @@
+{
+  "name": "lazi-cockpit",
+  "version": "0.1.0",
+  "description": "Zeigt rechts neben dem Chat AI-Hub-Budget, letzte Projekte und Werke mit Freigabestatus und nützliche lazi.works-Links.",
+  "types": "./types/index.d.ts"
+}

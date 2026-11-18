@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "lazi": {
+      "type": "http",
+      "url": "https://lazi.works/api/mcp"
+    },
+    "cloudinary": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tools/mcp/mit-env.mjs", "cloudinary"]
+    }
+  }
+}

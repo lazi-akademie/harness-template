@@ -1,0 +1,29 @@
+{
+  "extraKnownMarketplaces": {
+    "lazi-harness": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "lazi-cockpit@lazi-harness": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node tools/check.mjs*)",
+      "Bash(node tools/sync-skills.mjs*)",
+      "mcp__lazi__ich",
+      "mcp__lazi__profil_lesen",
+      "mcp__lazi__meine_werke_liste",
+      "mcp__lazi__meine_projekte_liste",
+      "mcp__lazi__werk_lesen",
+      "mcp__lazi__projekt_lesen",
+      "mcp__lazi__aihub_budget",
+      "mcp__lazi__aihub_modelle",
+      "mcp__lazi__aihub_offene_jobs",
+      "mcp__lazi__aihub_verlauf"
+    ]
+  }
+}

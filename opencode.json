@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "mcp": {
+    "lazi": {
+      "type": "remote",
+      "url": "https://lazi.works/api/mcp",
+      "enabled": true
+    },
+    "cloudinary": {
+      "type": "local",
+      "command": [
+        "node",
+        "tools/mcp/mit-env.mjs",
+        "cloudinary"
+      ],
+      "enabled": true,
+      "timeout": 60000
+    }
+  }
+}
