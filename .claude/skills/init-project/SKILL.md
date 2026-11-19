@@ -28,22 +28,30 @@ nebenbei verstanden, wie dieser Ordner funktioniert. Dauer etwa 10 bis 15 Minute
 
 ## Schritt 2 von 6 · lazi.works verbinden
 
-1. Mit `ich` testen, ob der Server `lazi` schon antwortet.
-2. Wenn nicht, je nach Agent anleiten:
+1. **Nur in Antigravity (App, IDE oder `agy`) zuerst:** `node tools/antigravity.mjs --pruefen`. Meldet es nicht
+   bei beiden Servern „eingetragen“, `node tools/antigravity.mjs` ausführen. Antigravity liest seine Server nicht
+   aus diesem Ordner, sondern aus einer Datei im Benutzerordner. Das Skript trägt sie dort ein. Danach muss
+   Antigravity einmal **ganz beendet und neu geöffnet** werden. Erklären, dass diese Unterhaltung danach in der
+   Seitenleiste unter dem Projekt weitergeht, und auf die Rückmeldung warten.
+2. Mit `ich` testen, ob der Server `lazi` schon antwortet. Fehlt er in Antigravity direkt nach dem Start, ist das
+   normal: 30 Sekunden warten und noch einmal versuchen, bevor du einen Fehler meldest.
+3. Antwortet er nicht, je nach Agent anleiten:
 
    | Agent | So geht's |
    |---|---|
    | Claude Code | `/mcp` eingeben → `lazi` auswählen → *Authenticate* |
    | Codex | in einem Terminal `codex mcp login lazi` |
    | opencode | in einem Terminal `opencode mcp auth lazi` |
-   | Antigravity | `/mcp` eingeben, beim Server `lazi-harness_lazi` anmelden (oder über `/plugin`, wenn agy das vorschlägt) |
+   | Antigravity App oder IDE | links **Customizations** → oben **Installed** → ganz unten bei **MCP Servers** neben `lazi` auf **Authenticate** |
+   | Antigravity CLI (`agy`) | `/mcp` eingeben → `lazi` auswählen → *Authenticate* |
 
    Im Browser mit dem **Google-Konto der Akademie** anmelden und auf der Zustimmungsseite **Zulassen** klicken.
-3. Danach `ich` und `profil_lesen` aufrufen. Daraus vorschlagen (nicht schon eintragen):
+   Keine Anmeldekarte und keinen Plugin-Vorschlag anbieten: Antigravity kann für diese Server keine Karte zeigen.
+4. Danach `ich` und `profil_lesen` aufrufen. Daraus vorschlagen (nicht schon eintragen):
    - `NAME` ← Vor- und Nachname, `VORNAME` ← Vorname
    - `EMAIL` ← `email`, `PROFIL_URL` ← `seite`
    - `FACHBEREICH` ← `fachbereich.name`, `SEMESTER` ← `semester.currentName`
-4. Als kleine Tabelle zeigen und fragen: „Stimmt das so?“
+5. Als kleine Tabelle zeigen und fragen: „Stimmt das so?“
 
 ## Schritt 3 von 6 · Dich und dein Projekt kennenlernen
 
@@ -72,7 +80,10 @@ Eine Frage pro Nachricht, in dieser Reihenfolge. In Klammern steht der Platzhalt
 
 Fragen, ob die Person ein Cloudinary-Konto hat (es ist dasselbe, das bei lazi.works im AI-Hub hinterlegt ist).
 
-- **Ja:** dem Abschnitt *Einrichten* im Skill `cloudinary` folgen.
+- **Ja:** dem Abschnitt *Einrichten* im Skill `cloudinary` folgen. Ist der Online-Check grün, **muss der Agent neu
+  starten**, sonst läuft der Cloudinary-Server noch mit dem alten Stand ohne Schlüssel. In Antigravity: App ganz
+  beenden und neu öffnen, dann in dieser Unterhaltung weiter. Danach ein reines Lese-Tool von `cloudinary` aufrufen
+  (z. B. die Nutzungsübersicht) und erst dann zum nächsten Schritt.
 - **Nein / später:** erklären, dass alles andere trotzdem funktioniert und der Schritt jederzeit mit
   „verbinde mein Cloudinary“ nachgeholt werden kann.
 

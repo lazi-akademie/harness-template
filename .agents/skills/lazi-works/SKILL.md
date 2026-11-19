@@ -57,8 +57,8 @@ Wichtig:
 - Adresse `https://lazi.works/api/mcp`. Anmeldung im Browser mit dem **Google-Konto der Akademie**
   (`@lazi-akademie.de`), danach einmal auf der Zustimmungsseite „Zulassen“. Kein Schlüssel nötig.
 - **Anmelden je Agent:** Claude Code `/mcp` → `lazi` → *Authenticate* · Codex `codex mcp login lazi` ·
-  opencode `opencode mcp auth lazi` · Antigravity `/mcp` (der Server heißt dort `lazi-harness_lazi`; zeigt agy
-  einen Anmeldehinweis, über `/plugin` anmelden).
+  opencode `opencode mcp auth lazi` · Antigravity: erst `node tools/antigravity.mjs`, Antigravity neu öffnen,
+  dann in App/IDE **Customizations → Installed → MCP Servers → lazi → Authenticate**, in `agy` `/mcp`.
 - **Zuerst immer `ich` aufrufen**, wenn du nicht weißt, wer verbunden ist: liefert Name, E-Mail, Rolle,
   `aiHub` (ob der AI-Hub freigeschaltet ist) und die verfügbaren Tools. `profil_lesen` liefert Handle,
   Profiladresse, Fachbereich und Semester.

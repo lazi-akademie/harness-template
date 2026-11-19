@@ -26,7 +26,7 @@ brauchst du nicht: Der Agent erklärt dir jeden Schritt.
    |---|---|---|
    | Claude Code | `claude` | Beim ersten Start „Trust this folder“ bestätigen, dann die Server und den Mod zulassen |
    | Codex | `codex` | Beim ersten Start dem Ordner vertrauen |
-   | Antigravity | `agy` | |
+   | Antigravity | App öffnen und den Ordner als Projekt hinzufügen, oder im Terminal `agy` | Vorher einmal `node tools/antigravity.mjs` im Ordner ausführen, `/init-project` erklärt den Rest |
    | opencode | `opencode` | |
 
 3. **Schreib:** `/init-project` (in Codex: `$init-project`). Der Agent prüft, was auf deinem Rechner schon da ist,
@@ -43,10 +43,10 @@ wie du es installierst.
 | `CLAUDE.md` | Verweist Claude Code auf `AGENTS.md`, plus zwei Hinweise nur für Claude |
 | `.agents/skills/` | Anleitungen für den Agenten: lazi.works, Portfolio pflegen, Bilder und Videos, Cloudinary, Einrichtung |
 | `.claude/skills/` | Kopie der Skills für Claude Code (`node tools/sync-skills.mjs`) |
-| `.mcp.json`, `.codex/config.toml`, `opencode.json`, `.agents/plugins/` | Verbindung zu lazi.works und Cloudinary, je eine Datei pro Agent |
+| `.mcp.json`, `.codex/config.toml`, `opencode.json` | Verbindung zu lazi.works und Cloudinary, je eine Datei pro Agent. Antigravity liest seine Server global, `node tools/antigravity.mjs` trägt sie dort ein |
 | `mods/lazi-cockpit/` | Erweiterung für Claude Code: Budget, Freigabestatus und Links rechts neben dem Chat |
 | `.env.local` | Deine Zugangsdaten (unsichtbar; beim Weitergeben des Ordners selbst herausnehmen) |
-| `tools/` | Kleine Helfer: Systemcheck, Schlüssel speichern, Datei hochladen |
+| `tools/` | Kleine Helfer: Systemcheck, Schlüssel speichern, Datei hochladen, Antigravity verbinden |
 | `arbeiten/` | Deine Dateien: Entwürfe und Heruntergeladenes |
 
 ## Gut zu wissen

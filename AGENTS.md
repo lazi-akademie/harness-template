@@ -61,6 +61,7 @@ nach jeder Antwort nicht nur ein Ergebnis haben, sondern auch etwas verstanden h
 | MCP-Server **`cloudinary`** (eigenes Cloudinary-Konto) | Eigene Bilder und Videos hochladen, finden, ordnen, umrechnen | Skill `cloudinary` |
 | `node tools/check.mjs` | Systemcheck: Ist alles eingerichtet? (`--online` prüft auch die Verbindungen) | Skill `init-project` |
 | `node tools/key.mjs <NAME>` | Einen Schlüssel aus der Zwischenablage sicher in `.env.local` speichern | unten: Zugangsdaten |
+| `node tools/antigravity.mjs` | Antigravity (App, IDE, `agy`) mit lazi.works und Cloudinary verbinden. Antigravity liest seine Server nicht aus diesem Ordner | Skill `init-project` |
 | `node tools/upload.mjs <ticket.json> <datei>` | Eine Datei mit einem Upload-Ticket von lazi.works hochladen | Skill `portfolio-pflegen` |
 | `node tools/download.mjs "<link>" <datei>` | Eine Datei herunterladen (auf jedem Betriebssystem gleich) | Skill `portfolio-pflegen` |
 | `arbeiten/` | Eigene Dateien: `entwuerfe/` für Arbeitsstände, `downloads/` für Heruntergeladenes | |

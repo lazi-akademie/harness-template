@@ -8,6 +8,7 @@
 
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { agZustand, leseAgKonfiguration } from './lib/antigravity.mjs'
 import { ENV_DATEI, laenge, leseEnv, PROJEKT } from './lib/env.mjs'
 import { abweichungen } from './lib/skills.mjs'
 
@@ -46,15 +47,34 @@ function pruefeAgentenDateien() {
   const dateien = {
     'Claude Code': ['.mcp.json', 'CLAUDE.md', '.claude/settings.json'],
     Codex: ['.codex/config.toml'],
-    'Antigravity (agy)': ['.agents/plugins/lazi-harness/mcp_config.json'],
     opencode: ['opencode.json'],
   }
   for (const [agent, liste] of Object.entries(dateien)) {
     const fehlt = liste.filter(datei => !existsSync(join(PROJEKT, datei)))
     melde('Agenten', fehlt.length === 0, `${agent}: Konfiguration ${fehlt.length === 0 ? 'vorhanden' : `unvollständig (${fehlt.join(', ')})`}`)
   }
+  pruefeAntigravity()
   const liste = abweichungen()
   melde('Agenten', liste.length === 0, liste.length === 0 ? 'Skills für Claude Code synchron' : `Skills für Claude Code veraltet (${liste.length})`, liste.length === 0 ? undefined : '„node tools/sync-skills.mjs“ ausführen.')
+}
+
+// Antigravity liest seine Server global, nicht aus dem Ordner. Wer es nicht nutzt, braucht den Eintrag nicht:
+// Deshalb ist „fehlt“ hier ein Hinweis (ok: null) und kein offener Punkt.
+function pruefeAntigravity() {
+  let zustand
+  try {
+    zustand = Object.values(agZustand(leseAgKonfiguration().mcpServers))
+  } catch {
+    melde('Agenten', false, 'Antigravity: globale MCP-Konfiguration ist kein gültiges JSON', 'Datei ~/.gemini/config/mcp_config.json prüfen lassen.')
+    return
+  }
+  if (zustand.every(stand => stand === 'eingetragen')) {
+    melde('Agenten', true, 'Antigravity: mit diesem Ordner verbunden')
+  } else if (zustand.includes('woanders')) {
+    melde('Agenten', null, 'Antigravity: ist mit einem anderen Ordner verbunden', 'Für diesen Ordner: „node tools/antigravity.mjs“.')
+  } else {
+    melde('Agenten', null, 'Antigravity: noch nicht verbunden (nur nötig, wenn du Antigravity nutzt)', '„node tools/antigravity.mjs“ ausführen.')
+  }
 }
 
 async function pruefeOnline() {
@@ -94,10 +114,11 @@ function drucke() {
       gruppe = eintrag.gruppe
       console.log(`\n${gruppe}`)
     }
-    console.log(`  ${eintrag.ok ? '✓' : '✗'} ${eintrag.text}`)
-    if (!eintrag.ok && eintrag.tipp) console.log(`      → ${eintrag.tipp}`)
+    const zeichen = eintrag.ok === null ? '·' : eintrag.ok ? '✓' : '✗'
+    console.log(`  ${zeichen} ${eintrag.text}`)
+    if (eintrag.ok !== true && eintrag.tipp) console.log(`      → ${eintrag.tipp}`)
   }
-  const offen = ergebnisse.filter(e => !e.ok).length
+  const offen = ergebnisse.filter(e => e.ok === false).length
   console.log(offen === 0 ? '\nAlles startklar.' : `\n${offen} Punkt(e) offen.`)
   return offen
 }

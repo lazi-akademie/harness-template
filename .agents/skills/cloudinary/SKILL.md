@@ -31,7 +31,8 @@ Der Server startet über `node tools/mcp/mit-env.mjs cloudinary` und liest Cloud
 4. `node tools/check.mjs --online` prüft, ob Cloudinary den Zugang annimmt.
 5. Den Server einmal vorab laden, damit der erste Start nicht zu lange dauert: `npm cache add @cloudinary/asset-management@0.5.9`.
 6. Den Agenten neu starten (bzw. in Claude Code `/mcp` → `cloudinary` → *Reconnect*), damit der Server die neuen
-   Werte liest.
+   Werte liest. In Antigravity muss der Server vorher mit `node tools/antigravity.mjs` eingetragen sein
+   (siehe Skill `init-project`, Schritt 2). Danach Antigravity ganz beenden und neu öffnen.
 
 ## Die Werkzeuge des Servers
 
